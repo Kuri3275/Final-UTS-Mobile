@@ -60,7 +60,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkout', style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          'Checkout',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 20,
+          ),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(24),
@@ -112,22 +118,30 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 children: [
                   Row(
                     children: [
-                      Expanded(
-                        child: Text(
-                          '${item.quantity}x ${item.menuItem.name}',
-                          style: const TextStyle(fontWeight: FontWeight.w900),
+                      Text(
+                        '${item.quantity}x ${item.menuItem.name}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
                         ),
                       ),
                       Text(
                         'Rp ${item.total.toStringAsFixed(0)}',
-                        style: const TextStyle(fontWeight: FontWeight.w900),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
                   Text(
                     item.summary,
-                    style: const TextStyle(color: Color(0xFF8B6B58), height: 1.4),
+                    style: const TextStyle(
+                      color: Color(0xFF8B6B58),
+                      height: 1.4,
+                      fontSize: 12,
+                    ),
                   ),
                 ],
               ),
@@ -182,7 +196,10 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+      style: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w900,
+      ),
     );
   }
 }
@@ -235,6 +252,7 @@ class _PriceRow extends StatelessWidget {
             style: TextStyle(
               color: isTotal ? const Color(0xFF231812) : const Color(0xFF8B6B58),
               fontWeight: isTotal ? FontWeight.w900 : FontWeight.w600,
+              fontSize: isTotal ? 16 : 14,
             ),
           ),
         ),

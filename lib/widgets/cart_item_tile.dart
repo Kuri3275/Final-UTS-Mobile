@@ -61,7 +61,10 @@ class CartItemTile extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Rp ${cartItem.total.toStringAsFixed(0)}',
-                  style: const TextStyle(fontWeight: FontWeight.w900),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 TextButton.icon(
@@ -87,7 +90,10 @@ class CartItemTile extends StatelessWidget {
                 child: Text(
                   '${cartItem.quantity}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
                 ),
               ),
               _QuantityButton(icon: Icons.add, onPressed: onIncrease),

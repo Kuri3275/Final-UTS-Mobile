@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../models/order_history.dart';
 
 class HistoryPage extends StatelessWidget {
@@ -129,12 +128,18 @@ class _OrderHistoryCard extends StatelessWidget {
                   children: [
                     Text(
                       order.id,
-                      style: const TextStyle(fontWeight: FontWeight.w900),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _orderDate,
-                      style: const TextStyle(color: Color(0xFF8B6B58)),
+                      style: const TextStyle(
+                        color: Color(0xFF8B6B58),
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
@@ -144,12 +149,19 @@ class _OrderHistoryCard extends StatelessWidget {
                 style: const TextStyle(
                   color: Color(0xFF8B5E3C),
                   fontWeight: FontWeight.w800,
+                  fontSize: 12,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          Text(_itemSummary, style: const TextStyle(fontWeight: FontWeight.w800)),
+          Text(
+            _itemSummary,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 14,
+            ),
+          ),
           const SizedBox(height: 8),
           ...order.items.map(
             (item) => Padding(
@@ -185,7 +197,10 @@ class _OrderHistoryCard extends StatelessWidget {
               ),
               Text(
                 'Rp ${order.total.toStringAsFixed(0)}',
-                style: const TextStyle(fontWeight: FontWeight.w900),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                ),
               ),
             ],
           ),

@@ -33,7 +33,10 @@ class CartPage extends StatelessWidget {
         appBar: AppBar(
           title: const Text(
             'My Cart',
-            style: TextStyle(fontWeight: FontWeight.w900),
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 20,
+            ),
           ),
         ),
         body: cartItems.isEmpty
@@ -158,6 +161,7 @@ class _PriceRow extends StatelessWidget {
                   ? const Color(0xFF231812)
                   : const Color(0xFF8B6B58),
               fontWeight: isTotal ? FontWeight.w900 : FontWeight.w600,
+              fontSize: isTotal ? 16 : 14,
             ),
           ),
         ),

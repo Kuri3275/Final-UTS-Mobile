@@ -59,7 +59,10 @@ class _MenuPageState extends State<MenuPage> {
             pinned: true,
             title: Text(
               'Menu',
-              style: TextStyle(fontWeight: FontWeight.w900),
+              style: const TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 20,
+              ),
             ),
           ),
           SliverPadding(
@@ -148,9 +151,9 @@ class _EmptyMenu extends StatelessWidget {
         children: [
           Icon(Icons.search_off, size: 42, color: Color(0xFF8B5E3C)),
           SizedBox(height: 12),
-          Text('Menu tidak ditemukan', style: TextStyle(fontWeight: FontWeight.w900)),
+          Text('Menu tidak ditemukan', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
           SizedBox(height: 4),
-          Text('Coba kata kunci atau kategori lain.'),
+          Text('Coba kata kunci atau kategori lain.', style: const TextStyle(fontSize: 14)),
         ],
       ),
     );

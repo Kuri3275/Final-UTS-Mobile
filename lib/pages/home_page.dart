@@ -74,12 +74,15 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         Text(
                           'Selamat Datang, Achmad',
-                          style: TextStyle(color: Color(0xFF8B6B58)),
+                          style: const TextStyle(
+                            color: Color(0xFF8B6B58),
+                            fontSize: 14,
+                          ),
                         ),
                         SizedBox(height: 4),
                         Text(
                           'Pilih Kopi Sesuai Seleramu',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 25,
                             height: 1.1,
                             fontWeight: FontWeight.w900,
@@ -250,56 +253,78 @@ class _PromoCard extends StatelessWidget {
         ],
       ),
       child: Row(
+  children: [
+    Flexible(
+      flex: 2,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    banner.label,
-                    style: const TextStyle(
-                      color: Color(0xFFFFD6A0),
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  banner.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  banner.subtitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Color(0xFFEFD5BF)),
-                ),
-              ],
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 7,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              banner.label,
+              style: const TextStyle(
+                color: Color(0xFFFFD6A0),
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+              ),
             ),
           ),
-          FilledButton(
-            onPressed: onTap,
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFD9A66A),
-              foregroundColor: const Color(0xFF2A1A12),
-              shape: const CircleBorder(),
-              padding: const EdgeInsets.all(16),
+
+          const SizedBox(height: 12),
+
+          Text(
+            banner.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.w900,
             ),
-            child: const Icon(Icons.arrow_forward),
+          ),
+
+          const SizedBox(height: 6),
+
+          Text(
+            banner.subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Color(0xFFEFD5BF),
+              fontSize: 13,
+            ),
           ),
         ],
       ),
+    ),
+
+    const SizedBox(width: 12),
+
+    SizedBox(
+      width: 52,
+      height: 52,
+      child: FilledButton(
+        onPressed: onTap,
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFFD9A66A),
+          foregroundColor: const Color(0xFF2A1A12),
+          shape: const CircleBorder(),
+          padding: EdgeInsets.zero,
+        ),
+        child: const Icon(Icons.arrow_forward, size: 20),
+      ),
+    ),
+  ],
+),
     );
   }
 }
@@ -321,10 +346,19 @@ class _SectionHeader extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
             ),
-            TextButton(onPressed: onTap, child: Text(action)),
+            TextButton(
+              onPressed: onTap,
+              child: Text(
+                action,
+                style: const TextStyle(fontSize: 14),
+              ),
+            ),
           ],
         ),
       ),
@@ -417,11 +451,14 @@ class _RecommendationTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: const TextStyle(fontWeight: FontWeight.w900)),
+                Text(item.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 4),
                 Text(
                   '${item.category} - Rp ${item.price.toStringAsFixed(0)}',
-                  style: const TextStyle(color: Color(0xFF8B6B58)),
+                  style: const TextStyle(
+                    color: Color(0xFF8B6B58),
+                    fontSize: 12,
+                  ),
                 ),
               ],
             ),
