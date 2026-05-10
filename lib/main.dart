@@ -274,6 +274,9 @@ class _MainShellState extends State<MainShell> {
         selectedItemColor: const Color(0xFF8B5E3C),
         unselectedItemColor: const Color(0xFF9A8678),
         showUnselectedLabels: true,
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
+        iconSize: 24,
         items: [
           const BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
@@ -288,12 +291,18 @@ class _MainShellState extends State<MainShell> {
           BottomNavigationBarItem(
             icon: Badge(
               isLabelVisible: _cartCount > 0,
-              label: Text('$_cartCount'),
+              label: Text(
+                '$_cartCount',
+                style: const TextStyle(fontSize: 10),
+              ),
               child: const Icon(Icons.shopping_bag_outlined),
             ),
             activeIcon: Badge(
               isLabelVisible: _cartCount > 0,
-              label: Text('$_cartCount'),
+              label: Text(
+                '$_cartCount',
+                style: const TextStyle(fontSize: 10),
+              ),
               child: const Icon(Icons.shopping_bag),
             ),
             label: 'Cart',
@@ -309,7 +318,10 @@ class _MainShellState extends State<MainShell> {
           ? FloatingActionButton.extended(
               onPressed: _openCartTab,
               icon: const Icon(Icons.shopping_bag_outlined),
-              label: Text('Cart ($_cartCount)'),
+              label: Text(
+                'Cart ($_cartCount)',
+                style: const TextStyle(fontSize: 14),
+              ),
             )
           : null,
     );

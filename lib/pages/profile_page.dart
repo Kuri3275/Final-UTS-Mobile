@@ -66,6 +66,7 @@ class ProfilePage extends StatelessWidget {
                         style: const TextStyle(
                           color: Color(0xFFFFD6A0),
                           fontWeight: FontWeight.w800,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -149,7 +150,7 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
           const SizedBox(height: 4),
-          Text(label, style: const TextStyle(color: Color(0xFF8B6B58))),
+          Text(label, style: const TextStyle(color: Color(0xFF8B6B58), fontSize: 12)),
         ],
       ),
     );
@@ -202,11 +203,14 @@ class _ProfileTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+                      Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900)),
                       const SizedBox(height: 4),
                       Text(
                         subtitle,
-                        style: const TextStyle(color: Color(0xFF8B6B58)),
+                        style: const TextStyle(
+                          color: Color(0xFF8B6B58),
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                   ),

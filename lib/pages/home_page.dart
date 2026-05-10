@@ -30,7 +30,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final TextEditingController _searchController = TextEditingController();
-  final PageController _bannerController = PageController(viewportFraction: 0.92);
+  final PageController _bannerController = PageController(viewportFraction: 0.95);
   int _bannerIndex = 0;
   String _query = '';
 
@@ -57,6 +57,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final useSingleColumnCards = screenWidth < 430;
     final bestSellers =
         widget.menuItems.where((item) => item.isBestSeller).take(4).toList();
 
@@ -74,7 +76,7 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         Text(
                           'Selamat Datang, Achmad',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Color(0xFF8B6B58),
                             fontSize: 14,
                           ),
@@ -82,7 +84,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(height: 4),
                         Text(
                           'Pilih Kopi Sesuai Seleramu',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 25,
                             height: 1.1,
                             fontWeight: FontWeight.w900,
@@ -121,7 +123,7 @@ class _HomePageState extends State<HomePage> {
           ),
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 190,
+              height: useSingleColumnCards ? 252 : 224,
               child: PageView.builder(
                 controller: _bannerController,
                 onPageChanged: (index) => setState(() => _bannerIndex = index),
@@ -129,7 +131,7 @@ class _HomePageState extends State<HomePage> {
                 itemBuilder: (context, index) {
                   final banner = _banners[index];
                   return Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 16, 12, 8),
+                    padding: const EdgeInsets.fromLTRB(0, 16, 8, 8),
                     child: _PromoCard(banner: banner, onTap: widget.onExploreMenu),
                   );
                 },
@@ -174,27 +176,56 @@ class _HomePageState extends State<HomePage> {
           _SectionHeader(title: 'Best seller', action: 'Menu', onTap: widget.onExploreMenu),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
-            sliver: SliverGrid.builder(
-              itemCount: bestSellers.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.67,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
-              itemBuilder: (context, index) {
-                final item = bestSellers[index];
-                return MenuCard(
-                  key: ValueKey('home-best-${item.id}'),
-                  item: item,
-                  onAddToCart: widget.onAddToCart,
-                  onOpenCart: widget.onOpenCart,
-                  isFavorite: widget.favoriteIds.contains(item.id),
-                  onToggleFavorite: () => widget.onToggleFavorite(item),
-                  compact: true,
-                );
-              },
-            ),
+            sliver: useSingleColumnCards
+                ? SliverList.builder(
+                    itemCount: bestSellers.length,
+                    itemBuilder: (context, index) {
+                      final item = bestSellers[index];
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          bottom: index == bestSellers.length - 1 ? 0 : 14,
+                        ),
+                        child: MenuCard(
+                          key: ValueKey('home-best-${item.id}'),
+                          item: item,
+                          onAddToCart: widget.onAddToCart,
+                          onOpenCart: widget.onOpenCart,
+                          isFavorite: widget.favoriteIds.contains(item.id),
+                          onToggleFavorite: () => widget.onToggleFavorite(item),
+                          compact: true,
+                        ),
+                      );
+                    },
+                  )
+                : SliverLayoutBuilder(
+                    builder: (context, constraints) {
+                      final gridConfig = _GridConfig.fromWidth(
+                        constraints.crossAxisExtent,
+                        compact: true,
+                      );
+                      return SliverGrid.builder(
+                        itemCount: bestSellers.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: gridConfig.crossAxisCount,
+                          mainAxisExtent: gridConfig.mainAxisExtent,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                        ),
+                        itemBuilder: (context, index) {
+                          final item = bestSellers[index];
+                          return MenuCard(
+                            key: ValueKey('home-best-${item.id}'),
+                            item: item,
+                            onAddToCart: widget.onAddToCart,
+                            onOpenCart: widget.onOpenCart,
+                            isFavorite: widget.favoriteIds.contains(item.id),
+                            onToggleFavorite: () => widget.onToggleFavorite(item),
+                            compact: true,
+                          );
+                        },
+                      );
+                    },
+                  ),
           ),
           _SectionHeader(title: 'Recommended', action: 'Explore', onTap: widget.onExploreMenu),
           SliverPadding(
@@ -240,7 +271,7 @@ class _PromoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(left: 24),
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: const Color(0xFF2A1A12),
         borderRadius: BorderRadius.circular(28),
@@ -252,79 +283,144 @@ class _PromoCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-  children: [
-    Flexible(
-      flex: 2,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 7,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              banner.label,
-              style: const TextStyle(
-                color: Color(0xFFFFD6A0),
-                fontWeight: FontWeight.w800,
-                fontSize: 11,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isCompact = constraints.maxWidth < 420;
+          final actionButton = SizedBox(
+            width: 52,
+            height: 52,
+            child: FilledButton(
+              onPressed: onTap,
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFD9A66A),
+                foregroundColor: const Color(0xFF2A1A12),
+                shape: const CircleBorder(),
+                padding: EdgeInsets.zero,
               ),
+              child: const Icon(Icons.arrow_forward, size: 20),
             ),
-          ),
+          );
 
-          const SizedBox(height: 12),
-
-          Text(
-            banner.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-
-          const SizedBox(height: 6),
-
-          Text(
-            banner.subtitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Color(0xFFEFD5BF),
-              fontSize: 13,
-            ),
-          ),
-        ],
+          return isCompact
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _PromoTextContent(banner: banner, compact: true),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: actionButton,
+                    ),
+                  ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _PromoTextContent(banner: banner, compact: false),
+                    ),
+                    const SizedBox(width: 16),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: actionButton,
+                    ),
+                  ],
+                );
+        },
       ),
-    ),
+    );
+  }
+}
 
-    const SizedBox(width: 12),
+class _PromoTextContent extends StatelessWidget {
+  const _PromoTextContent({
+    required this.banner,
+    required this.compact,
+  });
 
-    SizedBox(
-      width: 52,
-      height: 52,
-      child: FilledButton(
-        onPressed: onTap,
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFFD9A66A),
-          foregroundColor: const Color(0xFF2A1A12),
-          shape: const CircleBorder(),
-          padding: EdgeInsets.zero,
+  final _PromoBanner banner;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: compact ? MainAxisAlignment.start : MainAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Text(
+            banner.label,
+            style: const TextStyle(
+              color: Color(0xFFFFD6A0),
+              fontWeight: FontWeight.w800,
+              fontSize: 11,
+            ),
+          ),
         ),
-        child: const Icon(Icons.arrow_forward, size: 20),
-      ),
-    ),
-  ],
-),
+        const SizedBox(height: 12),
+        Text(
+          banner.title,
+          maxLines: compact ? 3 : 3,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: compact ? 20 : 24,
+            height: 1.1,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          banner.subtitle,
+          maxLines: compact ? 3 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Color(0xFFEFD5BF),
+            fontSize: 13,
+            height: 1.35,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GridConfig {
+  const _GridConfig({
+    required this.crossAxisCount,
+    required this.mainAxisExtent,
+  });
+
+  final int crossAxisCount;
+  final double mainAxisExtent;
+
+  factory _GridConfig.fromWidth(double width, {required bool compact}) {
+    if (width >= 880) {
+      return _GridConfig(
+        crossAxisCount: 4,
+        mainAxisExtent: compact ? 224 : 244,
+      );
+    }
+    if (width >= 620) {
+      return _GridConfig(
+        crossAxisCount: 3,
+        mainAxisExtent: compact ? 228 : 248,
+      );
+    }
+    if (width < 390) {
+      return _GridConfig(
+        crossAxisCount: 1,
+        mainAxisExtent: compact ? 196 : 212,
+      );
+    }
+    return _GridConfig(
+      crossAxisCount: 2,
+      mainAxisExtent: compact ? 232 : 250,
     );
   }
 }
